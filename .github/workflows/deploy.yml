@@ -1,0 +1,64 @@
+name: Deploy to server
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SERVER_HOST: 154.53.42.27
+  SERVER_USER: admin
+  APP_DIR: /home/admin/archviora
+  REPO: ${{ github.repository }}
+  BRANCH: main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Clone or pull, then build and restart
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$SERVER_USER@$SERVER_HOST" \
+            "APP_DIR='$APP_DIR' REPO='$REPO' BRANCH='$BRANCH' GH_TOKEN='$GH_TOKEN' bash -s" <<'REMOTE'
+          set -euo pipefail
+          # The token is only used for this run (it expires when the job ends) and is never saved in the repo config.
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          PLAIN_URL="https://github.com/${REPO}.git"
+
+          if [ ! -d "$APP_DIR/.git" ]; then
+            echo "First deploy: cloning ${REPO} into ${APP_DIR}"
+            mkdir -p "$(dirname "$APP_DIR")"
+            git clone --branch "$BRANCH" "$AUTH_URL" "$APP_DIR"
+            git -C "$APP_DIR" remote set-url origin "$PLAIN_URL"
+          else
+            echo "Pulling latest ${BRANCH}"
+            cd "$APP_DIR"
+            git fetch "$AUTH_URL" "$BRANCH"
+            # Match GitHub exactly; ignored files such as .env.local and node_modules are kept.
+            git reset --hard FETCH_HEAD
+          fi
+
+          bash "$APP_DIR/scripts/deploy.sh"
+          REMOTE
+
+      - name: Check the site responds
+        run: |
+          ssh -i ~/.ssh/deploy_key "$SERVER_USER@$SERVER_HOST" \
+            "for i in 1 2 3 4 5 6; do curl -sf -o /dev/null http://127.0.0.1:7452 && echo 'Site is up on port 7452' && exit 0; sleep 5; done; echo 'Site did not respond on port 7452'; pm2 logs archviora --lines 40 --nostream; exit 1"

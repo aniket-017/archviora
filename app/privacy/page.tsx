@@ -1,0 +1,3 @@
+import PageHead from "@/components/PageHead";
+export const metadata={title:"Privacy policy",description:"How enquiry data is used."};
+export default function Page(){return <><PageHead title="Privacy policy" lede="Draft for legal review."/><div className="wrap section prose"><p>We use the details and files you submit only to respond to your enquiry. They are sent to us by email and are not sold.</p><p>A cookie named cookie_consent stores your cookie choice for 180 days. The Google map loads only if you accept, and Google may then set its own cookies. To change your choice, clear this site’s cookies in your browser.</p><p>To ask for correction or deletion, email <a href="mailto:info@archviora.com">info@archviora.com</a>.</p></div></>}

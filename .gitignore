@@ -1,0 +1,7 @@
+node_modules
+.next
+.env*
+!.env.example
+
+# old catalogue photos (third-party, not used by the site)
+public/images/

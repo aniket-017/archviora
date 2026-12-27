@@ -16,7 +16,7 @@ export const metadata:Metadata={
 };
 export const viewport:Viewport={themeColor:"#1F2427"};
 
-const links:[string,string][]=[["/products","Products"],["/applications","Applications"],["/technical-resources","Technical resources"],["/projects","Inspiration"],["/downloads","Downloads"],["/about","About"],["/contact","Request a quote"]];
+const links:[string,string][]=[["/products","Products"],["/applications","Applications"],["/technical-resources","Technical resources"],["/projects","Inspiration"],["/downloads","Downloads"],["/about","About"],["/contact","Contact us"]];
 
 export default function Layout({children}:{children:React.ReactNode}){
   const wa=process.env.NEXT_PUBLIC_WHATSAPP;

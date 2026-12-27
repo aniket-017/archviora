@@ -1,1 +1,1 @@
-export default function robots(){return {rules:{userAgent:"*",allow:"/"},sitemap:"https://www.archviora.com/sitemap.xml"}}
+export default function robots(){return {rules:{userAgent:"*",allow:"/",disallow:["/admin","/api/"]},sitemap:"https://www.archviora.com/sitemap.xml"}}

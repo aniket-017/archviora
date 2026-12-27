@@ -50,7 +50,7 @@ export default function Hero(){
         <div>
           <h1 className="d1">Ceilings and façades, resolved in metal.</h1>
           <p className="lede">Linear ceilings, baffles, tiles, cladding and sun louvers in aluminium and galvanized steel, for architects and contractors. From Pune.</p>
-          <div className="hero-actions"><Link className="btn bronze" href="/products">Browse the range</Link><Link className="btn" href="/contact">Request a quote</Link></div>
+          <div className="hero-actions"><Link className="btn bronze" href="/products">Browse the range</Link><Link className="btn" href="/contact?type=quote">Request a quote</Link></div>
         </div>
         <div className="gauge" aria-hidden>Blade angle<strong>{angle}°</strong><div className="gauge-bar" ref={bar}><i/></div></div>
       </div>

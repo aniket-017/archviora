@@ -5,3 +5,6 @@ node_modules
 
 # old catalogue photos (third-party, not used by the site)
 public/images/
+
+# saved enquiries and uploaded drawings (server only, never in git)
+storage/

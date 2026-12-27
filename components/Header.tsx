@@ -3,7 +3,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect,useState} from "react";
 
-const nav:[string,string][]=[["/products","Products"],["/applications","Applications"],["/technical-resources","Technical"],["/projects","Inspiration"],["/about","About"]];
+const nav:[string,string][]=[["/products","Products"],["/applications","Applications"],["/technical-resources","Technical"],["/projects","Inspiration"],["/about","About"],["/contact","Contact"]];
 
 export function Mark(){return <svg viewBox="0 0 72 64" aria-hidden><path d="M6 60 L34 6 L62 60 M18 38 H50 M44 60 L58 33" fill="none" stroke="#B68B4B" strokeWidth="4.4"/></svg>}
 
@@ -19,10 +19,10 @@ export default function Header(){
     <Link href="/" className="logo" aria-label="ARCHVIORA Architectural Systems, home"><Mark/><div><b>ARCHVIORA</b><span>Architectural systems</span></div></Link>
     <nav className="nav" aria-label="Main">
       {nav.map(([h,t])=><Link key={h} href={h} aria-current={path.startsWith(h)?"page":undefined}>{t}</Link>)}
-      <Link className="btn" href="/contact">Request a quote</Link>
+      <Link className="btn" href="/contact?type=quote">Request a quote</Link>
     </nav>
     <button className="menu" aria-label={open?"Close menu":"Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={()=>setOpen(!open)}><i/><i/><i/></button>
   </header>
-  {open&&<nav id="mobile-menu" className="menu-panel" aria-label="Mobile">{[["/","Home"] as [string,string],...nav,["/downloads","Downloads"],["/contact","Request a quote"]].map(([h,t])=><Link key={h} href={h} onClick={()=>setOpen(false)}>{t}</Link>)}</nav>}
+  {open&&<nav id="mobile-menu" className="menu-panel" aria-label="Mobile">{[["/","Home"] as [string,string],...nav,["/downloads","Downloads"],["/contact?type=quote","Request a quote"]].map(([h,t])=><Link key={h} href={h} onClick={()=>setOpen(false)}>{t}</Link>)}</nav>}
   </>;
 }

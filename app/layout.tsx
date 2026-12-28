@@ -6,6 +6,7 @@ import Header,{Mark} from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import SiteGuard from "@/components/SiteGuard";
 import {categories} from "@/data/products";
+import {PHONE,PHONE_TEL} from "@/data/contact";
 
 export const metadata:Metadata={
   metadataBase:new URL("https://www.archviora.com"),
@@ -21,7 +22,7 @@ const links:[string,string][]=[["/products","Products"],["/applications","Applic
 export default function Layout({children}:{children:React.ReactNode}){
   const wa=process.env.NEXT_PUBLIC_WHATSAPP;
   return <html lang="en"><body>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"ARCHVIORA Architectural Systems",url:"https://www.archviora.com",email:"info@archviora.com",address:{"@type":"PostalAddress",addressLocality:"Viman Nagar, Pune",addressRegion:"Maharashtra",addressCountry:"IN"}})}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"ARCHVIORA Architectural Systems",url:"https://www.archviora.com",email:"info@archviora.com",telephone:PHONE_TEL,address:{"@type":"PostalAddress",addressLocality:"Viman Nagar, Pune",addressRegion:"Maharashtra",addressCountry:"IN"}})}}/>
     <a className="skip" href="#main">Skip to content</a>
     <Header/>
     <main id="main">{children}</main>
@@ -30,7 +31,8 @@ export default function Layout({children}:{children:React.ReactNode}){
         <div>
           <Link href="/" className="logo" style={{color:"#F4F5F3",marginBottom:"1.2rem"}}><Mark/><div><b>ARCHVIORA</b><span>Architectural systems</span></div></Link>
           <p style={{maxWidth:"34ch"}}>Metal ceilings, cladding and sun louvers.<br/>Viman Nagar, Pune, Maharashtra, India</p>
-          <p style={{marginTop:".8rem"}}><a className="link" href="mailto:info@archviora.com">info@archviora.com</a></p>
+          <p style={{marginTop:".8rem"}}><a className="link" href={`tel:${PHONE_TEL}`}>{PHONE}</a></p>
+          <p style={{marginTop:".5rem"}}><a className="link" href="mailto:info@archviora.com">info@archviora.com</a></p>
         </div>
         <div><h4>Company</h4>{links.map(([h,t])=><Link key={h} href={h}>{t}</Link>)}</div>
         <div><h4>Systems</h4>{categories.map((c,i)=><Link key={c} href={`/products?category=${i}`}>{c}</Link>)}</div>

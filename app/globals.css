@@ -328,7 +328,7 @@ dialog.lightbox button{margin:1rem auto 0;display:block}
 body.menu-open{overflow:hidden}
 .menu-panel a{opacity:0;transform:translateY(12px);animation:menuIn .5s cubic-bezier(.2,.7,.2,1) forwards}
 .menu-panel a:nth-child(2){animation-delay:.04s}.menu-panel a:nth-child(3){animation-delay:.08s}.menu-panel a:nth-child(4){animation-delay:.12s}.menu-panel a:nth-child(5){animation-delay:.16s}.menu-panel a:nth-child(6){animation-delay:.2s}.menu-panel a:nth-child(7){animation-delay:.24s}.menu-panel a:nth-child(8){animation-delay:.28s}
-.menu-panel a:last-child{margin-top:1rem;color:var(--bronze-lt)}
+.menu-panel a:nth-last-child(2){margin-top:1rem;color:var(--bronze-lt)}
 @keyframes menuIn{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.menu-panel a{opacity:1;transform:none;animation:none}}
 
@@ -429,3 +429,5 @@ body:has(.admin-root) .site-head,body:has(.admin-root) .site-foot,body:has(.admi
 .panel-foot{display:flex;justify-content:space-between;gap:.5rem}
 .btn.danger{color:#8A2E1E;border-color:#D9B4AA}.btn.danger:hover{background:#8A2E1E;color:#fff;border-color:#8A2E1E}
 @media (max-width:760px){.admin-stats{grid-template-columns:repeat(3,1fr)}.panel-fields{grid-template-columns:1fr}.admin-table th:nth-child(5),.admin-table td:nth-child(5){display:none}}
+
+.menu-panel a.menu-phone{font-variation-settings:"wdth" 100;font-size:1.05rem;color:#AEB6BA;margin-top:.5rem;animation-delay:.32s}

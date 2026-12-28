@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect,useState} from "react";
+import {PHONE,PHONE_TEL} from "@/data/contact";
 
 const nav:[string,string][]=[["/products","Products"],["/applications","Applications"],["/technical-resources","Technical"],["/projects","Inspiration"],["/about","About"],["/contact","Contact"]];
 
@@ -23,6 +24,6 @@ export default function Header(){
     </nav>
     <button className="menu" aria-label={open?"Close menu":"Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={()=>setOpen(!open)}><i/><i/><i/></button>
   </header>
-  {open&&<nav id="mobile-menu" className="menu-panel" aria-label="Mobile">{[["/","Home"] as [string,string],...nav,["/downloads","Downloads"],["/contact?type=quote","Request a quote"]].map(([h,t])=><Link key={h} href={h} onClick={()=>setOpen(false)}>{t}</Link>)}</nav>}
+  {open&&<nav id="mobile-menu" className="menu-panel" aria-label="Mobile">{[["/","Home"] as [string,string],...nav,["/downloads","Downloads"],["/contact?type=quote","Request a quote"]].map(([h,t])=><Link key={h} href={h} onClick={()=>setOpen(false)}>{t}</Link>)}<a className="menu-phone" href={`tel:${PHONE_TEL}`}>{PHONE}</a></nav>}
   </>;
 }

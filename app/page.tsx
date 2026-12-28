@@ -67,7 +67,7 @@ export default function Home(){return <>
   <section className="cta section">
     <div className="wrap">
       <h2 className="d2">Send us the drawing. We will come back with a system.</h2>
-      <div><p style={{marginBottom:"1.5rem",color:"#C9D3DA"}}>PDF, DWG or a photo of a sketch is enough to start. Or write to <a href="mailto:info@archviora.com">info@archviora.com</a>.</p>
+      <div><p style={{marginBottom:"1.5rem",color:"#C9D3DA"}}>PDF, DWG or a photo of a sketch is enough to start. Or call <a href="tel:+919545220504">+91-9545220504</a>, or write to <a href="mailto:info@archviora.com">info@archviora.com</a>.</p>
       <Link className="btn bronze" href="/contact?type=quote">Request a quote</Link></div>
     </div>
   </section>

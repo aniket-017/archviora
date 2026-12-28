@@ -2,15 +2,16 @@ import Link from "next/link";
 import AreaMap from "@/components/AreaMap";
 import EnquiryForm from "@/components/EnquiryForm";
 import PageHead from "@/components/PageHead";
+import {PHONE,PHONE_TEL} from "@/data/contact";
 export const metadata={title:"Contact us",description:"Contact ARCHVIORA in Viman Nagar, Pune, for quotes, samples and technical questions on metal ceilings, cladding and sun louvers."};
 
 export default function Page(){
-  const phone=process.env.NEXT_PUBLIC_PHONE,wa=process.env.NEXT_PUBLIC_WHATSAPP;
+  const wa=process.env.NEXT_PUBLIC_WHATSAPP;
   return <>
-  <PageHead title="Contact us" lede="A quote for a project, samples for a drawing review, or a question about a system. Send it here or write to us directly, and we reply by email."/>
+  <PageHead title="Contact us" lede={`A quote for a project, samples for a drawing review, or a question about a system. Send it here, call us on ${PHONE}, or write to us directly.`}/>
   <section className="reach" aria-label="Ways to reach us">
     <a className="reach-card" href="mailto:info@archviora.com"><span>Email</span><b>info@archviora.com</b><small>For quotes, samples and technical questions</small></a>
-    {phone&&<a className="reach-card" href={`tel:${phone.replace(/\s/g,"")}`}><span>Phone</span><b>{phone}</b><small>Call during business hours</small></a>}
+    <a className="reach-card" href={`tel:${PHONE_TEL}`}><span>Phone</span><b>{PHONE}</b><small>Call to discuss a project or a site visit</small></a>
     {wa&&<a className="reach-card" href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer"><span>WhatsApp</span><b>Message us</b><small>Share photos or drawings from site</small></a>}
     <a className="reach-card" href="https://www.google.com/maps?q=Viman+Nagar,Pune" target="_blank" rel="noreferrer"><span>Studio</span><b>Viman Nagar, Pune</b><small>Maharashtra, India. Open in Google Maps</small></a>
     <a className="reach-card" href="/downloads/archviora-catalogue.pdf" download><span>Catalogue</span><b>Product catalogue</b><small>All systems, finishes and profiles (PDF)</small></a>
